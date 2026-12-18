@@ -59,28 +59,6 @@ body.clean canvas{cursor:none}body.quiet #location,body.quiet #controls,body.qui
 #location,#speed{transition:opacity .7s}
 @media(max-height:560px){.smallkeys{display:none}.card{padding:16px 25px}.shortcuts{row-gap:8px;margin:14px 0;padding:12px 0}#start{margin-top:20px}h1{font-size:53px}}
 @media(max-width:850px){#hint{gap:10px;bottom:3.5vh;font-size:12px}#speed{bottom:13vh;font-size:29px}.shortcuts{column-gap:16px}.card{font-size:12px;padding:22px}.smallkeys{gap:14px}}
-
-#portNav{--way:#ffdb89;--night:#342419;position:absolute;inset:0}
-#portNav[data-stage=pier]{--way:#82f4e7;--night:#09283a}
-#portNav[hidden],#portAim[hidden],body.atsea #portNav,body.clean #portNav{display:none}
-#portPin{position:absolute;top:0;left:0;will-change:transform;text-shadow:none;color:#fff9ed;}
-#portPin .destination{background:linear-gradient(110deg,#091821ed,#102332f5);border:1px solid var(--way);padding:6px 14px 6px 7px;border-radius:100px;display:flex;align-items:center;gap:8px;box-shadow:0 5px 20px #030c174a;white-space:nowrap}
-#portPin strong{font-size:15px;font-weight:600;letter-spacing:.065em}
-#portPin small{font:500 13px/1.2 'PingFang SC',sans-serif;color:var(--way);padding-left:8px;border-left:1px solid #ffffff38}
-#portPin .pinGlyph{width:28px;height:28px;background:var(--way);color:var(--night);border-radius:50%;display:grid;place-items:center}
-#portPin .pinGlyph svg{width:19px;height:19px;stroke-width:1.8}
-#portNav[data-ride=yes] .pinGlyph svg:first-child,#portNav[data-ride=no][data-stage=ticket] .pinGlyph svg:last-child,#portNav[data-stage=pier] .pinGlyph svg:first-child{display:none}
-#portPin .pinTail{height:18px;width:27px;display:block;margin:6px auto 0;stroke:var(--way);stroke-width:4.3;filter:drop-shadow(0 2px 2px #000b)}
-#portPin[data-point=left] .pinTail,#portPin[data-point=right] .pinTail{position:absolute;top:50%;margin:0}
-#portPin[data-point=left] .pinTail{left:-26px;transform:translateY(-50%) rotate(90deg)}
-#portPin[data-point=right] .pinTail{right:-26px;transform:translateY(-50%) rotate(-90deg)}
-#portAim{position:absolute;left:3.4vw;top:calc(4.3vh + 107px);display:flex;align-items:center;gap:11px;text-align:left;background:linear-gradient(105deg,#081620e8,#0a1e2dad);border:1px solid #fff1dc45;backdrop-filter:blur(10px);border-radius:13px;padding:10px 16px 10px 10px;box-shadow:0 4px 18px #010c161a}
-#portAim:hover{border-color:var(--way);background:#0e2334e3}
-#portAim .navDial{border-radius:50%;width:42px;height:42px;border:1px solid var(--way);display:grid;place-items:center;box-shadow:inset 0 0 0 4px #ffffff0e;flex-shrink:0}
-#portRose{fill:var(--way);stroke:none;width:27px;height:27px}
-#portAim .navText{display:grid;gap:4px}#portAim b{font:500 14px/1.45 'PingFang SC',sans-serif;color:var(--way);white-space:nowrap}
-#portAim small{font-size:12px;color:#f3f1e9}#portAim kbd{height:18px;min-width:18px;font-size:11px;padding:0 3px;border-color:#ffffff69}
-@media(max-width:960px),(max-height:610px){#portAim{top:auto;bottom:18vh;padding:7px 10px;gap:8px}#portAim .navDial{width:32px;height:32px}#portAim b,#portPin strong{font-size:13px}#portPin .destination{gap:5px}}
 </style>
 </head>
 <body>
@@ -106,16 +84,6 @@ body.clean canvas{cursor:none}body.quiet #location,body.quiet #controls,body.qui
 <div class="smallkeys"><span><kbd>W A S D</kbd> 骑行</span><span><svg><use href="#mouse"/></svg> 拖动环顾</span><span><kbd>C</kbd> 切换视角</span></div>
 </section>
 <div id="hud" class="off">
-<div id="portNav" hidden>
- <div id="portPin">
-  <div class="destination"><span class="pinGlyph"><svg viewBox="0 0 24 24"><path d="M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6Z M14 5v3m0 3v2m0 3v3"/></svg><svg viewBox="0 0 24 24"><path d="M5 13V6h14v7M9 6V3h6v3M12 10l10 4-3 5m-14 0-3-5 10-4v7M2 20q2 3 5 0t5 0 5 0 5 0"/></svg></span><strong id="portTarget"></strong><small id="portMeters"></small></div>
-  <svg class="pinTail" viewBox="0 0 26 17"><path d="M2 2l11 11L24 2" /></svg>
- </div>
- <button id="portAim" title="点击对准下一段路线，按住 G 和 W 沿箭头走">
-  <span class="navDial"><svg id="portRose" viewBox="0 0 32 32"><path d="M16 2 28 29 16 23 4 29Z"/></svg></span>
-  <span class="navText"><b id="portAdvice"></b><small>按住 <kbd>G</kbd> + <kbd>W</kbd> 跟随箭头</small></span>
- </button>
-</div>
 <header id="location"><div class="line"><svg><use id="locIcon" href="#snowflake"/></svg><span id="place">松灯街</span></div><div id="track"><div id="progress"></div></div><div id="goal"></div></header>
 <div id="speed"><span id="digits">0</span><small>km/h</small></div>
 <div id="hint"><span class="action"><kbd>W</kbd> 踩踏</span><span class="action"><kbd>A D</kbd> 转向</span><span class="action"><kbd>空格</kbd> 刹车</span><span class="action"><kbd>B</kbd> 车铃</span><span class="action"><kbd>C</kbd> 视角</span></div>
@@ -132,7 +100,7 @@ body.clean canvas{cursor:none}body.quiet #location,body.quiet #controls,body.qui
 <div><kbd>E</kbd><span>上下车 / 互动</span></div><div><kbd>H</kbd><span>隐藏界面</span></div>
 <div><kbd>M</kbd><span>开关声音</span></div><div><kbd>Esc</kbd><span>暂停 / 继续</span></div>
 </div>
-<div style="margin:-8px 0 20px;font-size:13px;color:#f1dbb7">登船　金色箭头指向售票处，取票后沿蓝色箭头走。按住 G 对准路线。<br>邮轮　Tab 导览　V 远眺　J 旅记　P 拍照　L 停在黄昏　Q 画质</div>
+<div style="margin:-8px 0 20px;font-size:13px;color:#f1dbb7">港口　E 取票或登船　按住 G + W 辅助步行<br>邮轮　Tab 导览　V 远眺　J 旅记　P 拍照　L 停在黄昏　Q 画质</div>
 <div class="row"><button id="restart">重新出发</button><button id="resume">继续骑游</button></div></div>
 </section>
 <style>
@@ -3479,20 +3447,13 @@ const navy=0x172f3d,gold=0xc69d5c,ivory=0xede4ce;
 // All enamel panels share one unlit atlas, including the return side of each gate.
 function portSigns(){
  const labels={
-   tickets:['售票口','T I C K E T S    /    13 m','right',true],
-   bench:['海岸长椅','S E A F R O N T','up'],
-   office:['售 票 口','P O L A R I S     •     T I C K E T S','',true],
-   rear:['售 票 口','请绕至正面取票   /   TICKETS','',true],
-   pier:['01 号码头','北 辰 号    /    P I E R    0 1','up'],
-   shore:['返回海岸','S E A F R O N T','up'],
-   next:['01 号码头','P O L A R I S     •     P I E R    0 1','right'],
-   turn:['右转登船','B O A R D I N G','right'],
-   boarding:['欢迎登船','北 辰 号    /    P O L A R I S'],
-   return:['返回码头','P I E R    0 1','up']
+   office:['售 票 口','P O L A R I S     •     T I C K E T S',true],
+   pier:['01 号码头','北 辰 号    /    P I E R    0 1'],
+   boarding:['北 辰 号','P O L A R I S']
  };
- const keys=Object.keys(labels),map=tex(2048,1600,c=>{
+ const keys=Object.keys(labels),map=tex(2048,640,c=>{
    keys.forEach((id,i)=>{
-     const [title,subtitle,arrow,red]=labels[id];
+     const [title,subtitle,red]=labels[id];
      c.save();c.translate(i%2*1024,Math.floor(i/2)*320);
      const enamel=c.createLinearGradient(0,0,0,320);
      enamel.addColorStop(0,red?'#bd433a':'#23576a');enamel.addColorStop(.55,red?'#912526':'#112f43');enamel.addColorStop(1,red?'#601823':'#0c2231');
@@ -3503,17 +3464,12 @@ function portSigns(){
        c.fillStyle='#573b30';c.beginPath();c.arc(x,y+3,7,0,2*Math.PI);c.fill();
        c.fillStyle='#ffe2a5';c.beginPath();c.arc(x,y,6,0,2*Math.PI);c.fill();
      }
-     const cx=arrow?410:512,maxW=arrow?675:920;
+     const cx=512,maxW=920;
      c.textAlign='center';c.fillStyle='#fff6dc';
      c.font='bold 149px "PingFang SC","Microsoft YaHei",sans-serif';
      c.fillText(title,cx,181,maxW);
      c.fillStyle='#ffdc94';c.font='bold 45px Georgia,"PingFang SC",serif';
      c.fillText(subtitle,cx,257,maxW);
-     if(arrow){
-       c.translate(872,160);if(arrow==='up')c.rotate(-Math.PI/2);
-       c.beginPath();c.moveTo(-90,-25);c.lineTo(0,-25);c.lineTo(0,-81);
-       c.lineTo(96,0);c.lineTo(0,81);c.lineTo(0,25);c.lineTo(-90,25);c.closePath();c.fill();
-     }
      c.restore();
    });
  });
@@ -3522,7 +3478,7 @@ function portSigns(){
  return function sign(parent,x,y,z,w,h,id,angle=0){
    const i=keys.indexOf(id),face=new T.PlaneGeometry(w,h),uv=face.attributes.uv;
    for(let j=0;j<uv.count;j++)uv.setXY(j,(i%2*1024+4+uv.getX(j)*1016)/2048,
-      1-(Math.floor(i/2)*320+4+(1-uv.getY(j))*312)/1600);
+      1-(Math.floor(i/2)*320+4+(1-uv.getY(j))*312)/640);
    obj(parent,face,enamel,x,y,z).rotation.y=angle;
  };
 }
@@ -3533,16 +3489,16 @@ window.makePort=function({scene,glow},liner){
  dockShip.position.set(48,3.52,-317);set.add(dockShip);dockShip.traverse(o=>{if(o.name==='portGate')o.visible=false});
  const X=16.5,Z=-296;
  const sign=portSigns();
- function board(parent,y,w,h,id,back){
+ function board(parent,y,w,h,id){
    box(parent,navy,0,y,0,w,h,.208);
    for(const s of [-1,1])box(parent,gold,0,y+s*h*.5,0,w+.05,.037,.231);
    sign(parent,0,y,.115,w-.018,h-.018,id);
-   if(back)sign(parent,0,y,-.115,w-.018,h-.018,back,Math.PI);
+   sign(parent,0,y,-.115,w-.018,h-.018,id,Math.PI);
  }
  // Coordinates are local to the gate so the same assembly can span the sloping gangway.
- function gate(x,y,z,yaw,front,back){
+ function gate(x,y,z,yaw,id){
    const frame=new T.Group();g.add(frame);frame.position.set(x,y,z);frame.rotation.y=yaw;
-   board(frame,3.19,3.84,1.11,front,back);
+   board(frame,3.19,3.84,1.11,id);
    for(const s of [-1,1]){
      const a=s*1.57;
      rod(frame,navy,[a,-.04,0],[a,3.93,0],.09,.09,12);
@@ -3590,17 +3546,8 @@ window.makePort=function({scene,glow},liner){
  for(let j=0;j<5;j++){
    let x=19.2+j*4.45;for(let s of [-1,1])rod(g,navy,[x,-2.1,Z+s*1.41],[x,pathY(x)-.1,Z+s*1.41],.125)
  }
- gate(X,0,-285.42,0,'pier','shore');
- gate(36.65,pathY(36.65),Z,-Math.PI/2,'boarding','return');
- const bend=new T.Group();g.add(bend);bend.position.set(X,0,Z-1.63);
- board(bend,2.16,3.04,.978,'turn');
- for(const s of [-1,1]){
-   const a=s*1.27;
-   rod(bend,navy,[a,0,0],[a,2.8,0],.063);
-   rod(bend,gold,[a,2.71,0],[a,2.78,0],.107,.086);
-   oval(bend,0xffebbd,a,2.863,0,.099,.116,.099,false);
-   glow(X+a,2.863,Z-1.63,1.8,0xffb766,.62);
- }
+ gate(X,0,-285.42,0,'pier');
+ gate(36.65,pathY(36.65),Z,-Math.PI/2,'boarding');
  const bar=new T.Group();bar.position.set(15.03,1,-285.25);set.add(bar);
  for(let j=0;j<15;j++)box(bar,j%2?ivory:0xae4636,.099+j*.195,0,0,.197,.145,.126);
  const kiosk=new T.Group();kiosk.position.set(12.9,0,-275.3);kiosk.rotation.y=-.58;g.add(kiosk);
@@ -3622,8 +3569,7 @@ window.makePort=function({scene,glow},liner){
    K(gold,0,2.298,s*1.296,3.76,.066,.081);
  }
  sign(kiosk,0,2.703,1.335,3.71,.785,'office');
- sign(kiosk,0,2.703,-1.335,3.71,.785,'rear',Math.PI);
- sign(kiosk,0,.509,1.19,2.88,.72,'next');
+ sign(kiosk,0,2.703,-1.335,3.71,.785,'office',Math.PI);
  K(0x162231,-.87,1.338,.91,.69,.45,.073);K(0x162231,-.87,1.17,.91,.063,.26,.074);
  for(let i=0;i<5;i++)K(ivory,.845,1.09+i*.017,1.08,.39,.014,.23);
  oval(kiosk,navy,.04,1.217,.24,.341,.46,.236);
@@ -3640,7 +3586,6 @@ window.makePort=function({scene,glow},liner){
    const x=side*2.7,post=new T.Group();post.position.set(x,0,-268.14);post.rotation.y=-side*.17;g.add(post);
    rod(post,navy,[0,.03,0],[0,3.41,0],.071,.058,12);
    for(const h of [.22,2.25,3.34])rod(post,gold,[0,h-.045,0],[0,h+.045,0],.106,.106,12);
-   board(post,2.8,2.87,.944,side===1?'tickets':'bench');
    oval(post,0xffebbd,0,3.477,0,.128,.147,.128,false);
    glow(x,3.477,-268.14,2.4,0xffad65,.67);
  }
@@ -6488,8 +6433,8 @@ window.makeLens=function(r){
 </script><script>
 (()=>{
 'use strict';
-const T=THREE,$=id=>document.getElementById(id),{abs,min,max,round,sin,cos,atan2,hypot,PI}=Math;
-const clamp=T.MathUtils.clamp,ang=a=>atan2(sin(a),cos(a));
+const {abs,round,sin,cos,atan2,hypot}=Math;
+const clamp=THREE.MathUtils.clamp;
 const booth={x:11.5,z:-272.95},gate={x:16.5,z:-284.86},turn={x:16.5,z:-296},finish={x:36.92,z:-296};
 const dist=(a,b)=>hypot(a.x-b.x,a.z-b.z);
 function field(dest,bx,bz){
@@ -6554,137 +6499,36 @@ function field(dest,bx,bz){
     return points;
  };
 }
-window.harborGuide=function(scene,camera,port){
- const box=$('portNav'),pin=$('portPin'),aim=$('portAim'),rose=$('portRose'),group=new T.Group();
- scene.add(group);group.visible=false;
- const setText=(id,string)=>{let el=$(id);if(el.textContent!==string)el.textContent=string};
- const markers=new T.Group();group.add(markers);
- const gold=0xffd475,blue=0x70f4e7;
- const col=new T.MeshBasicMaterial({color:gold,toneMapped:false,side:T.DoubleSide,depthWrite:false,transparent:true});
- const border=new T.MeshBasicMaterial({color:0x08243a,side:T.DoubleSide,transparent:true,opacity:.81,depthWrite:false});
- const arrow=new T.Shape();arrow.moveTo(0,-.34);arrow.lineTo(.41,.025);arrow.lineTo(.41,.254);arrow.lineTo(0,-.063);arrow.lineTo(-.41,.254);arrow.lineTo(-.41,.025);arrow.closePath();
- const arrowGeo=new T.ShapeGeometry(arrow);arrowGeo.rotateX(Math.PI/2);
- const chevrons=new T.InstancedMesh(arrowGeo,col,45),shadows=new T.InstancedMesh(arrowGeo,border,45);
- for(const m of [chevrons,shadows]){m.frustumCulled=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);markers.add(m)}
- shadows.renderOrder=17;chevrons.renderOrder=18;
- const spot=new T.Group();group.add(spot);
- const ring=new T.Mesh(new T.RingGeometry(.63,.725,64),col);ring.rotation.x=-PI/2;ring.renderOrder=19;spot.add(ring);
- const halo=new T.Mesh(new T.RingGeometry(.748,.775,64),col);halo.rotation.x=-PI/2;halo.renderOrder=19;spot.add(halo);
- const m=new T.Object3D(),screen=new T.Vector3(),slope=Math.atan(3.52/20);
- function align(o,p){
-    o.position.set(p.x,port.height(p.x,p.z)+(p.z< -284?.092:.046),p.z);
-    o.rotation.set(0,0,p.x>18&&p.z< -294.4?slope:0,'ZXY');
- }
- let count=0;
- function stripe(x,z,yaw,scale){
-    if(count>=45)return;
-    align(m,{x,z});m.rotateY(-yaw);
-    m.scale.setScalar(scale*1.23);m.updateMatrix();shadows.setMatrixAt(count,m.matrix);
-    m.scale.setScalar(scale);m.position.y+=.012;m.updateMatrix();chevrons.setMatrixAt(count,m.matrix);count++;
- }
- function drawPath(points,t,stop){
-    count=0;
-    let skip=.86+((t*.83)%1.34);
-    for(let i=1;!stop&&i<points.length;i++){
-       const a=points[i-1],b=points[i],d=dist(a,b),yaw=atan2(b.x-a.x,a.z-b.z);
-       while(skip<d){
-          if(i!==points.length-1||d-skip>.8)stripe(a.x+skip*sin(yaw),a.z-skip*cos(yaw),yaw,.91);
-          skip+=1.34;
-       }
-       skip-=d;
+
+window.makeWalkingAssist=function(){
+ let compute,token='',last,cache;
+ return function bearing(x,z,bx,bz,ticket,action){
+    const p={x,z};
+    const face=point=>atan2(point.x-x,z-point.z);
+    if(action==='ticket')return face({x:12.42,z:-274.5});
+    if(action==='ship')return face({x:36.64,z:-296});
+    if(ticket&&z<=-283.68&&(z<-285||abs(x-16.5)<1.31)){
+       if(z> -294.77)return face(turn);
+       return face(x<17.84&&abs(z+296)>1.09?{x:Math.max(16.5,x),z:-296}:finish);
     }
-    for(const o of [chevrons,shadows]){o.count=count;o.instanceMatrix.needsUpdate=true}
-    const end=points[points.length-1];align(spot,end);
-    halo.scale.setScalar(1.06+.063*sin(t*3.5));
- }
- let compute,token='',last={x:999,z:999},cache,desired=null,parked=false;
- function layout(target,name,meters,face,arrived,t){
-    camera.updateMatrixWorld(true);
-    screen.set(...target).project(camera);
-    let width=innerWidth,height=innerHeight;
-    let px=(.5+.5*screen.x)*width,py=(.5-.5*screen.y)*height;
-    const left=min(144,width*.25),right=width-left;
-    const off=screen.z>1||screen.z< -1||!Number.isFinite(px)||px<left||px>right;
-    let pointer='down';
-    if(!arrived&&off){
-       const side=ang(face);
-       pointer=side>0?'right':'left';px=side>0?right:left;
-       py=height*.47;
-    }else{
-       if(arrived&&off){px=width*.5;py=height*.26}if(!Number.isFinite(px))px=width*.5
-       px=clamp(px,left,right);
-       py=clamp(py,Math.min(height*.31,148),height*.68);
-       if(!Number.isFinite(py))py=height*.32;
-    }
-    if(width>960&&height>610&&px<400&&py<height*.043+245)py=height*.043+245;
-    if(!$('toast').classList.contains('off')&&abs(px-width/2)<290&&py<height*.105+133)py=height*.105+133;
-    pin.style.transform='translate3d('+round(px)+'px,'+round(py)+'px,0) translate(-50%,-100%)';
-    pin.dataset.point=pointer;
-    setText('portTarget',name);setText('portMeters',arrived?'已到达':Math.max(1,Math.ceil(meters))+' 米');
- }
- function hide(){box.hidden=true;group.visible=false;desired=null}
- function update(state){
-    const {x,z,bx,bz,t,heading,view,mode,action,ticket,open,muted}=state;
-    if(mode==='sit'||muted||mode==='ride'&&(z> -217||cos(heading)<0&&z> -248)){hide();return}
-    parked=mode==='walk';box.hidden=false;
-    const p={x,z},atBooth=action==='ticket',atShip=action==='ship';
-    let aimTarget,label,advice,route,arrived=atBooth||atShip;
-    if(!parked){
-       const goal={x:0,z:-254.55};route=[p,goal];
-       label='海边下车点';aimTarget=[0,2.52,-254.9];
-       arrived=z<=-249;advice=arrived?(open?'按 E 下车，步行去售票处':'等电车驶过，再按 E 下车'):'沿街骑到道口下车';
-    }else{
-       const id=Number(ticket)+'|'+bx+'|'+bz;
-       if(token!==id){token=id;compute=field(ticket?gate:booth,bx,bz);cache=null}
-       const onPier=ticket&&z<=-283.68&&(z<-285||abs(x-16.5)<1.31);
-       if(!onPier&&(!cache||dist(last,p)>.105)){last=p;cache=compute(p)}
-       route=onPier?[p]:[p,...cache.slice(1)];
-       if(!ticket){
-          label='售票处';aimTarget=[12.42,3.68,-274.50];
-          advice=atBooth?'按 E 领取船票':z> -265.48?'穿过道口，往右找红色售票亭':'沿金色箭头去售票处';
-          if(z> -269.2&&z< -255.25&&abs(x)<2.73){
-             route=[p,{x:clamp(x,-1.1,1.1),z:-269.48},booth];
-          }
-       }else if(!onPier){
-          label='01 号码头';aimTarget=[16.5,3.97,-285.42];
-          const u=(x-12.9)*cos(.58)+(z+275.3)*sin(.58);
-          const v=-(x-12.9)*sin(.58)+(z+275.3)*cos(.58);
-          if(x>=8.65&&x<=16.84&&z<=-271.14&&z> -275.8&&(u>=2.15||v>=1.485)){
-             if(x<14.28) route=[p,{x:14.37,z:-271.93},{x:16.5,z:-272.6},gate];
-             else if(x<15.90)route=[p,{x:16.5,z:Math.min(-272.62,z)},gate];
-             else route=[p,gate];
-          }
-          advice=z> -276.6&&x<14.9?'绕过售票亭，跟随蓝色箭头':'走进 01 号码头';
-       }else if(z> -294.77){
-          route=[p,turn,finish];label='栈桥尽头右转';aimTarget=[16.5,2.82,-297.25];
-          advice=z> -291?'沿栈桥直走，到尽头右转':'前方转弯，走上登船坡道';
-       }else{
-          const bend={x:Math.max(16.5,x),z:-296};
-          route=x<17.84&&abs(z+296)>1.09?[p,bend,finish]:[p,finish];
-          label='北辰号登船口';aimTarget=[36.64,6.86,-296];
-          advice=atShip?'按 E 检票登船':x<18.65?'沿蓝色箭头转向登船坡道':'沿坡道上船';
+    if(!ticket&&z> -269.2&&z< -255.25&&abs(x)<2.73)
+       return face({x:clamp(x,-1.1,1.1),z:-269.48});
+    if(ticket&&x>=8.65&&x<=16.84&&z<=-271.14&&z> -275.8){
+       const u=(x-12.9)*cos(.58)+(z+275.3)*sin(.58);
+       const v=-(x-12.9)*sin(.58)+(z+275.3)*cos(.58);
+       if(u>=2.15||v>=1.485){
+          if(x<14.28)return face({x:14.37,z:-271.93});
+          if(x<15.90)return face({x:16.5,z:Math.min(-272.62,z)});
+          return face(gate);
        }
     }
-    if(route.length<2)route.push(ticket?gate:booth);
-    let d=0;for(let i=1;i<route.length;i++)d+=dist(route[i-1],route[i]);
-    let step=route[1];
-    if(route.length>2&&dist(step,p)<.22)step=route[2];
-    desired=arrived?atan2(aimTarget[0]-x,z-aimTarget[2]):atan2(step.x-x,z-step.z);
-    if(!parked)desired=null;
-    const turnAngle=ang((desired??0)-view);
-    const toObject=atan2(aimTarget[0]-x,z-aimTarget[2]);
-    layout(aimTarget,label,label==='栈桥尽头右转'?dist(p,turn):d,
-           ang(toObject-view),arrived,t);
-    box.dataset.stage=ticket?'pier':'ticket';box.dataset.ride=parked?'no':'yes';
-    const color=ticket?blue:gold;col.color.setHex(color);
-    group.visible=true;drawPath(route,t,arrived);
-    spot.visible=parked||!arrived;
-    aim.hidden=!parked||arrived;
-    rose.style.transform='rotate('+turnAngle+'rad)';
-    setText('portAdvice',advice);
-    return {advice,arrived,label,desired,route};
- }
- return {update,hide,get face(){return desired}};
+    const id=Number(ticket)+'|'+bx+'|'+bz;
+    if(token!==id){token=id;compute=field(ticket?gate:booth,bx,bz);cache=null}
+    if(!cache||dist(last,p)>.105){last=p;cache=compute(p)}
+    let step=cache[1]||(ticket?gate:booth);
+    if(cache.length>2&&dist(step,p)<.22)step=cache[2];
+    return face(step);
+ };
 };
 })();
 
@@ -6730,8 +6574,8 @@ window.voyage=function({scene:land,rider,renderer,camera:cam,notify,keys,sound,f
  };
  function ticketOffice(){
    const card='<div class="coupon"><div class="pass"><b>北辰号 · 无岸航线</b>'+icon+'松灯港　→　公海<br><small>POLARIS　/　OPEN SEA</small></div><div class="tear">登船口<b>01</b>房号　A07<div class="ticketcode"></div><small>PS 1224 07</small></div></div>';
-   sheet('ticket','领取登船票','NORTH STAR LINE   /   BOARDING PASS',card+'<p>今晚的船票含海景套房、三餐和 48 枚纪念星。登船后邮轮会驶向公海，航程没有终点。</p>',{},'按 E 或点击领票，跟随蓝色箭头登船','领取船票',()=>{
-     ticket=true;awards.add('取票');close();beep([523,659,784,1047]);notify('已领票　·　跟随蓝色箭头前往 01 号码头',3.3);
+   sheet('ticket','领取登船票','NORTH STAR LINE   /   BOARDING PASS',card+'<p>今晚的船票含海景套房、三餐和 48 枚纪念星。登船后邮轮会驶向公海，航程没有终点。</p>',{},'按 E 或点击领取船票','领取船票',()=>{
+     ticket=true;awards.add('取票');close();beep([523,659,784,1047]);notify('已领取北辰号船票　·　01 号码头',3.3);
    });
  }
  function duskMode(flag){
@@ -7075,12 +6919,13 @@ function boot(){
  const sound=window.winterAudio?winterAudio():{start(){},mute(){},bell(){},update(){}};
  window.portGlow=w.env.glow;
  const ship=voyage({scene,rider,renderer,camera,notify,keys,sound,fade,skyMap:w.skyMap});
- const nav=harborGuide(scene,camera,ship.port);
+ const walkingAssist=makeWalkingAssist();
  function faceRoute(){
-   if(!started||mode!=='walk'||paused||ship.active||ship.modal||nav.face==null)return;
-   yaw=lookUp=0;heading=nav.face;
+   if(!started||mode!=='walk'||paused||ship.active||ship.modal||transition||document.body.classList.contains('clean'))return false;
+   yaw=lookUp=0;
+   heading=walkingAssist(x,z,bikeX,bikeZ,ship.ticket,ticketAction());
+   return true;
  }
- $('portAim').onclick=()=>{faceRoute();$('portAim').blur()};
  w.makeGlows();
  let quality=true,ratio=1,tier=1;
  function setQuality(){
@@ -7120,7 +6965,7 @@ function boot(){
    return Math.hypot(x-11.65,z+273.48)<2.57||Math.hypot(x-10.4,z+274.62)<1.55?'ticket':''
  }
  function updateUI(){
-   if(ship.active){nav.hide();return}
+   if(ship.active)return;
    let d=Math.max(0,-z),walk=mode==='walk',sit=seated();
    let label=walk&&z<-284?'北辰号码头':sit?'海风长椅':d>=265?'落日海岸':d>=239?'海边道口':d>=170?'灯塔路':d>=86&&d<=133?'圣诞集市':d>=58?'钟声巷':'松灯街';
    if($('place').textContent!==label)$('place').textContent=label;
@@ -7129,8 +6974,7 @@ function boot(){
    let nearSeatX=coastData.seats.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a);
    const toBike=Math.hypot(bikeX-x,bikeZ-z),toSeat=Math.hypot(nearSeatX-x,coastData.benchZ-z);
    const back=mode==="ride"&&Math.cos(heading)<0;
-   const details=nav.update({x,z,bx:bikeX,bz:bikeZ,t:now,heading,view:camYaw,mode,action:ticketAction(),ticket:ship.ticket,open:coastData.open,muted:transition||ship.modal||document.body.classList.contains('clean')});
-   const goal=walk?(ship.ticket?'已取票　·　01 号码头登船':'北辰号　·　先去售票处取票'):back?"距起点  ·  "+Math.max(0,Math.round(d))+" 米":sit?'坐下来，听一会儿海浪':d<248?'距道口  ·  '+Math.ceil(254+z)+' 米':'停车处  ·  海岸入口';
+   const goal=walk?(ship.ticket?'北辰号　·　已取票':'松灯港　·　黄昏'):back?"距起点  ·  "+Math.max(0,Math.round(d))+" 米":sit?'坐下来，听一会儿海浪':d<248?'距道口  ·  '+Math.ceil(254+z)+' 米':'停车处  ·  海岸入口';
    if($('goal').textContent!==goal)$('goal').textContent=goal;
    $('digits').textContent=Math.round(3.6*Math.abs(speed));show('speed',!parked());
    show('toast',now<noticeEnd);
@@ -7144,10 +6988,8 @@ function boot(){
      else if(near==='ticket'){actionId='ticket';hint('<kbd>E</kbd> 售票处　·　领取船票')}
      else if(toSeat<2.35){actionId='sit';seatX=nearSeatX;hint('<kbd>E</kbd> 坐下看海')}
      else if(!coastData.open&&d>=253)hint('电车经过中，请等栏杆抬起');
-     else if(toBike<2.25){actionId='mount';hint('<kbd>W</kbd> 过道口取票　　<kbd>E</kbd> 骑回街上')}
-     else if(!ship.ticket&&z< -283.3&&x>14)hint('先跟随金色箭头去红色售票亭取票');
-     else if(ship.ticket&&z<=-291&&x<18.6)hint('栈桥尽头右转　·　按住 <kbd>G</kbd> + <kbd>W</kbd> 上坡');
-     else if(details&&Math.abs(shortest(details.desired-heading))>1.3)hint('按住 <kbd>G</kbd> 对准箭头，再按 <kbd>W</kbd> 前进');
+     else if(toBike<2.25){actionId='mount';hint('<kbd>W</kbd> 步行　　<kbd>E</kbd> 骑回街上')}
+     else if(!ship.ticket&&z< -283.3&&x>14)hint('登船需要先领取船票');
      else hint('');
    }else if(back&&d>=231){
      if(d>=249&&coastData.open){actionId='park';hint('<kbd>W</kbd> 骑回街上　　<kbd>E</kbd> 下车')}else hint('');
@@ -7176,19 +7018,19 @@ function boot(){
    if(!actionId)return;
    const action=actionId;
    if(action==='ticket'){ship.ticketOffice();return}
-   if(action==='ship'){nav.hide();ship.board();return}
+   if(action==='ship'){ship.board();return}
    fade(()=>{
      speed=steer=0;noticeEnd=0;
      if(action==='park'){
        mode='walk';bikeX=x;bikeZ=z;rack.position.set(x,0,z);rack.rotation.y=-heading;rack.add(bike,cast,...contacts);
        x=clamp(x+(x>0?-.72:.72),-2.38,2.38);z-=.75;
-       heading=footYaw=0;walkDist=0;notify('过道口后向右，沿金色箭头去售票处',3.6);
+       heading=footYaw=0;walkDist=0;
      }else if(action==='mount'){
        x=bikeX;z=bikeZ;offset=x-roadX(z);mount();heading=turn=Math.PI;notify('按 W 骑回街上',2.1);
      }else if(action==='sit'){
        x=seatX;z=coastData.benchZ;heading=footYaw=0;mode='sit';
      }else if(action==='rise'){
-       z=coastData.benchZ+.93;mode='walk';footYaw=heading=0;notify(ship.ticket?'沿蓝色箭头前往 01 号码头':'沿金色箭头去售票处取票',2.5);
+       z=coastData.benchZ+.93;mode='walk';footYaw=heading=0;
      }
    })
  }
@@ -7304,7 +7146,7 @@ function boot(){
      if(z>=5.79&&facingBack){turn=0;speed=0;keys.clear();notify('回到松灯街，按 W 可以重新出发',3.2)}
      x=roadX(z)+offset;heading=turn-Math.atan(roadDX(z));trip+=speed*dt;
    }else if(mode==='walk'){
-     if(held('KeyG')&&nav.face!=null){faceRoute();if(actionId==='ticket'||actionId==='ship'){speed=0;footYaw=angle(footYaw,heading,12,dt);return}}
+     if(held('KeyG')&&faceRoute()&&(actionId==='ticket'||actionId==='ship')){speed=0;footYaw=angle(footYaw,heading,12,dt);return}
      heading+=((held('KeyX')?1:0)-(held('KeyZ')?1:0))*dt*1.7;
      const mag=Math.hypot(throttle,side);
      speed=approach(speed,mag?(held('ShiftLeft','ShiftRight')?3.44:2.08):0,14,dt);
